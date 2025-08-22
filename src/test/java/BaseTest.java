@@ -14,10 +14,10 @@ public class BaseTest {
     @Before
     public void startUp() {
         WebDriverManager.chromedriver().setup();
-        driver = new ChromeDriver();
+        this.driver = new ChromeDriver();
 
-      //  WebDriverManager.firefoxdriver().setup();
-      //  driver = new FirefoxDriver();
+      // WebDriverManager.firefoxdriver().setup();
+      // driver = new FirefoxDriver();
 
         mainPageFAQ = new MainPageFAQ(driver);
         orderPage = new OrderPage(driver);

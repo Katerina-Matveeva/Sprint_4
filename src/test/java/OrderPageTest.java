@@ -39,11 +39,11 @@ public class OrderPageTest extends BaseTest {
     }
 
     @Test
-    public void placeOrderHeaderButton() {
-        OrderPage orderPage = this.orderPage; // Использую уже созданный экземпляр в BaseTest
+    public void placeOrderHeaderButtonTest() {
         orderPage.openPage();
 
-        orderPage.clickOrderButtonHeader();
+        mainPageFAQ.clickOrderButtonHeader();
+
         orderPage.waitForLoad(orderPage.nameField);
         orderPage.fillFirstPage(name, surname, address, subwayStation, phone);
         orderPage.clickNextButtonForm();
@@ -64,14 +64,14 @@ public class OrderPageTest extends BaseTest {
     }
 
     @Test
-    public void placeOrderHowToButton() {
+    public void placeOrderHowToButtonTest() {
 
-        OrderPage orderPage = this.orderPage; // Использую уже созданный экземпляр в BaseTest
         orderPage.openPage();
 
-        orderPage.scrollToButtonHowTo();
-        orderPage.waitForLoad(orderPage.orderButtonHowTo);
-        orderPage.clickOrderButtonHowTo();
+        mainPageFAQ.scrollToButtonHowTo();
+        mainPageFAQ.waitForVisibility(mainPageFAQ.orderButtonHowTo);
+        mainPageFAQ.waitAndClickOrderButtonHowTo();
+
         orderPage.waitForLoad(orderPage.nameField);
         orderPage.fillFirstPage(name, surname, address, subwayStation, phone);
         orderPage.clickNextButtonForm();

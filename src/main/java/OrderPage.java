@@ -5,7 +5,6 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
 public class OrderPage {
-    public static final String URL = "https://qa-scooter.praktikum-services.ru/";
     private final WebDriver driver;
 
     // Конструктор
@@ -13,12 +12,6 @@ public class OrderPage {
         this.driver = driver;
 
     }
-
-    //Кнопка "Заказать" из заголовка
-    final By orderButtonHeader = By.xpath(".//button[@class='Button_Button__ra12g']");
-
-    //Кнопка "Заказать" из раздела "Как это работает"
-    final By orderButtonHowTo = By.xpath(".//div[contains(@class,'Home')]/button[text() = 'Заказать']");
 
     //Поле ввода Имени
     final By nameField = By.cssSelector("[placeholder='* Имя']");
@@ -28,6 +21,9 @@ public class OrderPage {
 
     //Поле ввода Адреса
     final By addressField = By.cssSelector("[placeholder='* Адрес: куда привезти заказ']");
+
+    // Выпадающий список станций
+    final By downListOfStations = By.className("select-search__select");
 
     //Поле ввода Названия станции метро
     final By subwayStationField = By.cssSelector("[placeholder='* Станция метро']");
@@ -60,23 +56,7 @@ public class OrderPage {
     /// Методы
 
     public void openPage() {
-        driver.get(URL);
-    }
-
-    // Метод клика по кнопке "Закатать" из шапки сайта
-    public void clickOrderButtonHeader() {
-        driver.findElement(orderButtonHeader).click();
-    }
-
-    // Метод для скрола до кнопки "Заказать" из раздела "Как это работает"
-    public void scrollToButtonHowTo() {
-        WebElement element = driver.findElement(orderButtonHowTo);
-        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
-    }
-
-    // Метод клика по кнопке "Закатать" в разделе "Как это работает"
-    public void clickOrderButtonHowTo() {
-        driver.findElement(orderButtonHowTo).click();
+        driver.get(MainPageFAQ.URL +"order");
     }
 
     // Метод заполенния поля "Имя"
@@ -94,19 +74,18 @@ public class OrderPage {
         driver.findElement(addressField).sendKeys(address);
     }
 
-    // Метод для выбора станции метро
+
+  // Метод для выбора станции метро
     public void setSubwayStation(String station) {
         // Кликаем по полю выбора станции метро
         driver.findElement(subwayStationField).click();
-
+        // Ожидаем появления выпадающего списка станций
+        waitForLoad(downListOfStations);
         // Вводим название станции метро
         driver.findElement(subwayStationField).sendKeys(station);
 
-        // Ожидаем появления выпадающего списка станций
-        waitForLoad(By.className("select-search__select"));
-
-        // Кликаем по выподающему эхлементу
-        driver.findElement(By.className("select-search__select")).click();
+        // Кликаем по выподающему списку и заданной станции
+        driver.findElement(downListOfStations).click();
 
     }
 
@@ -184,4 +163,3 @@ public class OrderPage {
             return this.driver.findElement(this.orderSuccessMessage).getText().trim();
         }
     }
-
